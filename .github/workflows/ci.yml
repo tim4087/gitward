@@ -23,5 +23,5 @@ jobs:
       - name: Tests (hermetic, no network)
         run: bash tests/run_tests.sh
 
-      - name: Smoke: audit on this repo
+      - name: "Smoke: audit on this repo"
         run: python gitward audit . --no-color
