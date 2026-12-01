@@ -8,8 +8,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        python-version: ["3.9", "3.13"]
+        # code targets py >= 3.9, but GH's ubuntu-26.04 runners no
+        # longer provide 3.9/3.10 builds — CI covers 3.11 and 3.13
+        python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
 
